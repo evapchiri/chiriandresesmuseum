@@ -718,7 +718,7 @@ function buildObjectsDataJSON(objects) {
  * Deployed via GitHub Pages, "Deploy from a branch" off /docs, with no
  * custom domain (no CNAME file) — so the canonical base is the repo's
  * github.io URL, not something read from package.json or a config file. */
-const SITE_URL = "https://evapchiri.github.io/chiriandresesmuseum-v1";
+const SITE_URL = "https://evapchiri.github.io/chiriandresesmuseum";
 
 function buildSitemap(objects) {
   const today = new Date().toISOString().slice(0, 10);

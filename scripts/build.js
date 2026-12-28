@@ -714,11 +714,12 @@ function buildObjectsDataJSON(objects) {
   return JSON.stringify(data).replace(/<\/script/gi, "<\\/script");
 }
 
-/* ---------- Sitemap ----------
- * Deployed via GitHub Pages, "Deploy from a branch" off /docs, with no
- * custom domain (no CNAME file) — so the canonical base is the repo's
- * github.io URL, not something read from package.json or a config file. */
-const SITE_URL = "https://evapchiri.github.io/chiriandresesmuseum";
+/* ---------- Domain and sitemap ----------
+ * Deployed via GitHub Pages, "Deploy from a branch" off /docs, on a custom
+ * domain. /docs is wiped on every build, so the CNAME file that holds the
+ * domain has to be written here - a hand-added docs/CNAME gets deleted. */
+const SITE_DOMAIN = "chiriandresesmuseum.evapch.com";
+const SITE_URL = `https://${SITE_DOMAIN}`;
 
 function buildSitemap(objects) {
   const today = new Date().toISOString().slice(0, 10);
@@ -852,6 +853,7 @@ function main() {
   fs.writeFileSync(path.join(DOCS, "robots.txt"), buildRobotsTxt());
 
   fs.writeFileSync(path.join(DOCS, ".nojekyll"), "");
+  fs.writeFileSync(path.join(DOCS, "CNAME"), `${SITE_DOMAIN}\n`);
 
   console.log(
     `Built landing, about, collection + ${objects.length} object pages into /docs`,

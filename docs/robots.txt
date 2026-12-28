@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://evapchiri.github.io/chiriandresesmuseum/sitemap.xml
+Sitemap: https://chiriandresesmuseum.evapch.com/sitemap.xml
